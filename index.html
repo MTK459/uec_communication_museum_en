@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>音声ファイルダウンロード</title>
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background-color: #f4f7f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+        }
+        h1 {
+            color: #333;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        /* キャラクターと吹き出しのコンテナ */
+        .character-container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+        }
+        /* キャラクター画像 */
+        .character-image {
+            width: 80px; /* 画像のサイズ */
+            height: auto;
+            margin-right: 15px; /* 吹き出しとの間隔 */
+        }
+        /* 吹き出し本体 */
+        .speech-bubble {
+            position: relative;
+            background: #e6f2ff; /* 吹き出しの背景色 */
+            border-radius: 10px;
+            padding: 15px;
+            color: #333;
+            font-size: 0.95rem;
+            max-width: 250px;
+            text-align: left;
+        }
+        /* 吹き出しの三角形 */
+        .speech-bubble::after {
+            content: '';
+            position: absolute;
+            left: -10px; /* 三角形の位置 */
+            top: 20px;   /* 三角形の高さ */
+            border-style: solid;
+            border-width: 10px 10px 10px 0;
+            border-color: transparent #e6f2ff transparent transparent; /* 背景色と同じ色を指定 */
+        }
+
+        audio {
+            width: 100%;
+            margin-bottom: 1.5rem;
+        }
+        .download-button {
+            display: inline-block;
+            background-color: #007bff;
+            color: white;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+        .download-button:hover {
+            background-color: #0056b3;
+        }
+        .file-info {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>Download audio file</h1>
+    
+    <div class="character-container">
+        <img src="image_0.png" alt="キャラクター" class="character-image">
+        <div class="speech-bubble">
+            This is a message from me!
+        </div>
+    </div>
+
+    <audio controls>
+        <source src="message.mp3" type="audio/mpeg">
+        Your browser does not support audio playback.
+    </audio>
+
+    <a href="message.mp3" download="message_from_marus.mp3" class="download-button">
+        Download the file.
+    </a>
+
+    <div class="file-info">
+        Type: MP3 | Size: About 350KB
+    </div>
+</div>
+
+</body>
+</html>
